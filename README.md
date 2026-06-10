@@ -4,8 +4,17 @@ Simple task management API with JWT authentication.
 
 ## How to Run
 
+### Locally
+
 ```
 go run main.go
+```
+
+### Docker
+
+```
+docker build -t pitron .
+docker run -p 8080:8080 --env-file .env pitron
 ```
 
 The server listens on the port configured by the `PORT` environment variable (default: `8080`).
@@ -17,8 +26,8 @@ API documentation is available at `/docs` when the server is running.
 | Variable   | Required | Default                     | Description          |
 |------------|----------|-----------------------------|----------------------|
 | `PORT`     | No       | `8080`                      | Server listen port   |
-| `JWT_SECRET` | No    | `change-me-in-production`   | Secret for signing JWTs. Set in production. |
-| `DB_PATH`  | No       | `pitron.db`                 | Path to the SQLite database file. |
+| `JWT_SECRET` | Yes   | -                           | Secret for signing JWTs. |
+| `SQLITE_DB_FILE_PATH` | No | `pitron.db`            | Path to the SQLite database file. |
 
 All variables can be set via a `.env` file or directly in the environment.
 
